@@ -1,24 +1,23 @@
 import logo from './logo.svg';
 import './App.css';
+import Todo from './components/todo/Todo';
+import { BrowserRouter as Router, Route, Routes ,Navigate  } from 'react-router-dom'; 
+import Layout from './components/layout/Layout';
+
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        <Route element={<Layout/>}>
+          <Route index element={<Navigate to="/todo" replace />} />
+          <Route path='/todo' element={<Todo/>}/>
+          <Route path="*" element={<h1>Page introuvable</h1>} />
+        </Route>
+      </Routes>
+    </Router>
+      
+   
   );
 }
 
